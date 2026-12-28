@@ -1,56 +1,35 @@
-# Flappy Bird (HTML/CSS/JavaScript)
+# Flappy Bird no navegador
 
-> Projeto de estudo de [Eduardo Rodrigues Marques](https://github.com/eduardormarques), em transição do suporte técnico para o desenvolvimento de software.
+Recriei o Flappy Bird com canvas e JavaScript puro. Clique, toque na tela ou aperte espaço para o pássaro subir. Desvie dos canos, some pontos e tente bater seu recorde, que fica salvo no navegador.
 
-## O que é
-O clássico **Flappy Bird jogável no navegador**, feito com HTML, CSS e JavaScript puro usando `<canvas>`:
-- controles por **clique, toque ou barra de espaço/seta para cima**;
-- física de gravidade e impulso;
-- canos com abertura aleatória, pontuação e detecção de colisão;
-- **recorde salvo** no navegador (`localStorage`);
-- tela de início e de fim de jogo, layout responsivo para celular.
+Jogo é um jeito bom de treinar lógica sem cair no tédio: tem loop de animação, gravidade, colisão e estado para controlar. O que eu fiz questão de separar foi a física do desenho. A gravidade, a colisão e a pontuação moram em `logica.js` e funcionam sem canvas nenhum, o que me permitiu escrever teste para coisas como "o ponto só conta uma vez por cano", que era um bug que eu certamente cometeria.
 
-## Por que criei
-Jogos são uma forma divertida de praticar lógica de programação: loop de animação, física simples, colisão e estado do jogo. A lógica foi separada do desenho justamente para poder ser testada automaticamente.
+## Jogando
 
-## Tecnologias
-- HTML5 Canvas, CSS3 e JavaScript puro (sem bibliotecas)
-- Lógica do jogo isolada em `assets/js/logica.js`
-- Testes automatizados com `node:test`
+Abra o `index.html` no navegador. Funciona no celular também, o layout se ajusta à tela.
 
-## Como jogar
-Abra o arquivo `index.html` no navegador e clique/toque/aperte espaço para voar. Desvie dos canos!
+## Testes
 
-## Como testar
 ```bash
 node --test "tests/*.test.js"
 ```
-São 6 testes cobrindo impulso, gravidade, colisão com canos e chão, e pontuação (uma vez por cano).
 
-## Estrutura de pastas
+6 testes: impulso, efeito da gravidade, colisão com cano e com o chão, e a pontuação contando uma vez só por cano. A posição dos canos usa um gerador aleatório injetável, justamente para o teste ser determinístico.
+
+## Pastas
+
 ```
-Flappy_Birdy-/
-├── index.html
-├── assets/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       ├── logica.js   # física, colisão e pontuação (testável)
-│       └── jogo.js     # desenho no canvas e controles
-├── tests/
-│   └── logica.test.js
-└── README.md
+index.html
+assets/css/style.css
+assets/js/logica.js   física, colisão e pontuação
+assets/js/jogo.js     desenho no canvas e controles
+tests/logica.test.js
 ```
 
-## O que aprendi
-Loop de animação com `requestAnimationFrame`, física simples (gravidade/velocidade), detecção de colisão, eventos de teclado/toque e testes de lógica de jogo.
+## Ideias guardadas
 
-## Próximos passos
-- Dificuldade progressiva (velocidade aumenta com os pontos).
-- Sons e sprites desenhados.
+Aumentar a velocidade conforme os pontos sobem e desenhar um sprite decente para o pássaro, porque hoje ele é basicamente um círculo simpático.
 
-## Autor
-**Eduardo Rodrigues Marques** — Brasília, DF ·
-[GitHub](https://github.com/eduardormarques) ·
-[LinkedIn](https://www.linkedin.com/in/eduardo-rodrigues-921935234) ·
-eduardowork022381@gmail.com
+---
+
+Eduardo Rodrigues Marques. Outros projetos meus: [eduardormarques.github.io](https://eduardormarques.github.io/).

@@ -1,4 +1,5 @@
-// Lógica pura do Flappy Bird — física, colisão e pontuação testáveis no Node.
+// Física, colisão e pontuação do jogo, separadas do desenho.
+// É essa parte que os testes exercitam.
 (function (global) {
   "use strict";
 
